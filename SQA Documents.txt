@@ -1,0 +1,52 @@
+App Testing Guidelines Using a Tool 
+
+1. Choose the Right Tool 
+ API Testing: Use Postman, Swagger, or JMeter 
+ UI Testing  :  Use Selenium, TestProject, or Appium (for mobile apps) 
+2. Set Up the Tool 
+For Postman (API Testing): 
+1. Install Postman from https://www.postman.com
+2. Create a Collection to organize your test cases
+3. Add Request URL, Method (GET, POST, etc.), and Headers or Body 
+For Selenium (UI Testing): 
+1. Install Python/Java + Selenium WebDriver
+2. Set up your browser driver (like ChromeDriver)
+3. Write a simple script to launch browser and test a page 
+3. Write Your Test Cases 
+Make sure your test cases include: 
+ Test Case ID 
+ Objective 
+ Steps to Execute 
+ Input Data 
+ Expected Result 
+ Actual Result (when tested) 
+ 
+4. Execute the Tests 
+Postman: 
+ Hit Send to run each API request 
+ Use Tests tab to write small scripts like: 
+ pm.test("Status code is 200", function () { 
+   pm.response.to.have.status(200); 
+ }); 
+Selenium: 
+ Run your test script in your IDE or command line: 
+ from selenium import webdriver 
+ driver = webdriver.Chrome() 
+ driver.get("http://example.com") 
+ print(driver.title) 
+ driver.quit()
+5. Analyze Results 
+ Check status codes, response time, and output 
+ Use Postman Test Results or Selenium Console Output to debug 
+6. Report Bugs (if any) 
+For each failed test: 
+ Note down the issue 
+ Add a screenshot or error message 
+ Share it with the dev team or log it in JIRA/Trello 
+7. Retest After Fixes 
+ After bugs are fixed, re-run failed test cases 
+ Confirm if issues are resolved 
+8. Regression Testing 
+ Ensure new fixes don’t break old features 
+ Re-run core test cases across the app 
+ 
